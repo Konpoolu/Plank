@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ design.project }} - Plank{% endblock %}
+{% block main %}
+<h1>{{ design.project }}</h1>
+{% if design.notice %}<p class="problem" role="alert">{{ design.notice }}</p>{% endif %}
+<p>
+  {% if design.current %}<code>CAD.md</code> describes {{ design.current }}:
+  <a href="/api/projects/{{ design.project }}/cache/{{ design.current }}/CAD.md">read it</a>,
+  <a href="/designs/{{ design.project }}/{{ design.current }}/violations">its violations</a>.
+  {% elif design.latest %}Nothing of this design can be read yet.{% else %}Nobody has pushed this design yet.{% endif %}
+</p>
+<p><a href="/designs/{{ design.project }}/proposals">Proposed edits</a></p>
+<h2>Versions</h2>
+{% if versions %}
+<table>
+  <tr><th>Version</th><th>Pushed</th><th>Message</th><th>Files</th><th>CAD cache</th></tr>
+  {% for version in versions %}
+  <tr>
+    <td>{{ version.version }}</td>
+    <td>{{ version.released_at[:16].replace("T", " ") }} UTC<br><small>by {{ version.pushed_by }}</small></td>
+    <td>{{ version.message }}</td>
+    <td>{{ version.files }}</td>
+    <td>{% if version.version in readable %}<a href="/designs/{{ design.project }}/{{ version.version }}/changes">What changed</a>,
+      <a href="/designs/{{ design.project }}/{{ version.version }}/violations">violations</a>
+      {% else %}<span class="off">not read</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

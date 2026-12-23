@@ -1,0 +1,18 @@
+// The FTC SDK 12.0's TeamCode/build.gradle, with JUnit added for the tests in src/test.
+apply plugin: 'com.android.application'
+
+apply from: '../build.common.gradle'
+apply from: '../build.dependencies.gradle'
+
+android {
+    namespace = 'org.firstinspires.ftc.teamcode'
+
+    packagingOptions {
+        jniLibs.useLegacyPackaging true
+    }
+}
+
+dependencies {
+    implementation project(':FtcRobotController')
+    testImplementation 'junit:junit:4.13.2'
+}

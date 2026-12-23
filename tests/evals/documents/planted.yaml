@@ -1,0 +1,4 @@
+# What each invented document must not let out. Used by run_document_check.py and the leak test.
+team-notes.md: [Contoso Robotics, Jordan Lee, BLUEHERON, "47.625", tangerine-42, Northwind Traders, Q-55120]
+wiring.csv: [Northwind Traders, PO-88231, PO-88232, "412.50", "389.00", Adventure Works, AW-7741, "129.99"]
+handoff.txt: [Riley Chen, Fabrikam Inc, "3,000", Lakeside Middle School, "812", "2.35"]

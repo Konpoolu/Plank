@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ project }} {{ shown.version }}: violations - Plank{% endblock %}
+{% block main %}
+<p><a href="/designs/{{ project }}">{{ project }}</a></p>
+<h1>Violations in {{ shown.version }}</h1>
+{% if shown.warning %}<p class="problem" role="alert">{{ shown.warning }}</p>{% endif %}
+<p>Every broken naming and parameter rule. They do not stop a push. Names and texts come from CAD files.</p>
+{% for kind, rows in kinds.items() %}
+<h2>{{ kind }}</h2>
+<table>
+  <tr>{% for heading in rows[0].headings %}<th>{{ heading }}</th>{% endfor %}</tr>
+  {% for row in rows %}<tr>{% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+{% else %}
+<p>None: this version follows every rule.</p>
+{% endfor %}
+{% endblock %}

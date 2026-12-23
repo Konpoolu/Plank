@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ project }} {{ shown.version }}: changes - Plank{% endblock %}
+{% block main %}
+<p><a href="/designs/{{ project }}">{{ project }}</a></p>
+<h1>What changed in {{ shown.version }}</h1>
+{% if shown.warning %}<p class="problem" role="alert">{{ shown.warning }}</p>{% endif %}
+{% if not shown.since %}
+<p>There is no earlier version that can be read to compare with.</p>
+{% else %}
+<p>Compared with {{ shown.since }}, the version before it that can be read. Only values in the CAD cache are compared.
+  Names and texts come from CAD files.</p>
+{% if shown.lines %}
+{% for place, changes in groups %}
+<h2 class="place">{{ place }}</h2>
+{% if changes %}<ul class="changes">{% for change in changes %}<li>{{ change }}</li>{% endfor %}</ul>{% endif %}
+{% endfor %}
+{% else %}
+<p>No value in the cache changed.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

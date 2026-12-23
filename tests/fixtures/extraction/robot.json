@@ -1,0 +1,880 @@
+{
+ "documents": [
+  {
+   "axes": null,
+   "joints": [],
+   "kind": "assembly",
+   "mass": {
+    "center_of_mass_mm": [
+     120.0,
+     0.0,
+     85.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 90000.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 120000.0,
+     "yz": 0.0,
+     "zz": 70000.0
+    },
+    "mass_kg": 6.5,
+    "overridden": false
+   },
+   "material": null,
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [
+    {
+     "expression": "16 lbmass",
+     "kind": "mass",
+     "name": "MEASURED_MASS",
+     "unit": "lbmass",
+     "value": 7.25748
+    },
+    {
+     "expression": "none",
+     "kind": "text",
+     "name": "MEASURED_MASS_EXCLUDES",
+     "unit": "Text",
+     "value": "none"
+    }
+   ],
+   "path": "27ABC Robot/27ABC-000 Robot.iam",
+   "properties": {},
+   "sha256": "a6f104a423db0b853bdc140e77cb650b957f12083f14fb208a0fb7d334e72d4f"
+  },
+  {
+   "axes": null,
+   "joints": [],
+   "kind": "assembly",
+   "mass": {
+    "center_of_mass_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 300.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 300.0,
+     "yz": 0.0,
+     "zz": 300.0
+    },
+    "mass_kg": 3.0,
+    "overridden": false
+   },
+   "material": null,
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [
+    {
+     "expression": "5 ul",
+     "kind": "none",
+     "name": "MOTOR_ARM_PORT",
+     "unit": "ul",
+     "value": 5.0
+    }
+   ],
+   "path": "27ABC Robot/27ABC-300/27ABC-300 Arm.iam",
+   "properties": {},
+   "sha256": "85669ab070e13fc0fbfcbfdc08fa96a95613f56075b1ffbd1f34102a71c4fd59"
+  },
+  {
+   "axes": null,
+   "joints": [],
+   "kind": "part",
+   "mass": {
+    "center_of_mass_mm": [
+     100.0,
+     25.0,
+     3.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 260.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 4100.0,
+     "yz": 0.0,
+     "zz": 4300.0
+    },
+    "mass_kg": 1.2,
+    "overridden": false
+   },
+   "material": "Aluminum 6061",
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [
+    {
+     "expression": "4 in",
+     "kind": "length",
+     "name": "MOUNT_CAMERA_X",
+     "unit": "in",
+     "value": 101.6
+    },
+    {
+     "expression": "0 in",
+     "kind": "length",
+     "name": "MOUNT_CAMERA_Y",
+     "unit": "in",
+     "value": 0.0
+    },
+    {
+     "expression": "10 in",
+     "kind": "length",
+     "name": "MOUNT_CAMERA_Z",
+     "unit": "in",
+     "value": 254.0
+    }
+   ],
+   "path": "27ABC Robot/27ABC-300/27ABC-300-001 Arm Plate.ipt",
+   "properties": {
+    "Part Number": "27ABC-300-001"
+   },
+   "sha256": "2bdb82f387c4ba451b6a9520cbc716751d408f2be2be0c5febc0d3bc807e3d5f"
+  },
+  {
+   "axes": [
+    {
+     "cylinders": [
+      {
+       "area_mm2": 319.2,
+       "hole": true,
+       "radius_mm": 4.0
+      }
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "end_mm": 12.7,
+     "flats": [],
+     "point_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "start_mm": 0.0
+    }
+   ],
+   "joints": [],
+   "kind": "part",
+   "mass": {
+    "center_of_mass_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 40.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 40.0,
+     "yz": 0.0,
+     "zz": 40.0
+    },
+    "mass_kg": 0.4,
+    "overridden": false
+   },
+   "material": "Aluminum 7075",
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [],
+   "path": "27ABC Robot/27ABC-300/27ABC-300-002 Arm 60T Gear 20DP.ipt",
+   "properties": {},
+   "sha256": "26af50fe209e4e7396569a6131bd317d9fec08807cc47fc4702b681e4942199d"
+  },
+  {
+   "axes": null,
+   "joints": [],
+   "kind": "assembly",
+   "mass": {
+    "center_of_mass_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 250.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 250.0,
+     "yz": 0.0,
+     "zz": 250.0
+    },
+    "mass_kg": 2.5,
+    "overridden": false
+   },
+   "material": null,
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [
+    {
+     "expression": "12 ul",
+     "kind": "none",
+     "name": "MOTOR_LIFT_RATIO",
+     "unit": "ul",
+     "value": 12.0
+    }
+   ],
+   "path": "27ABC Robot/27ABC-400/27ABC-400 Lift.iam",
+   "properties": {},
+   "sha256": "28119f522e715b9b47df77490bc9b653c2fe48b914e933e6490a093404ac65f3"
+  },
+  {
+   "axes": null,
+   "joints": [],
+   "kind": "part",
+   "mass": {
+    "center_of_mass_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 90.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 90.0,
+     "yz": 0.0,
+     "zz": 90.0
+    },
+    "mass_kg": 0.9,
+    "overridden": false
+   },
+   "material": "Generic",
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [],
+   "path": "27ABC Robot/27ABC-400/27ABC-400-001 Carriage.ipt",
+   "properties": {},
+   "sha256": "c98b98bd3577246d7f5eb7b25122e3873455900cb30c330a2b95c198c2a0a3b0"
+  },
+  {
+   "axes": null,
+   "joints": [],
+   "kind": "part",
+   "mass": {
+    "center_of_mass_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 10.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 10.0,
+     "yz": 0.0,
+     "zz": 10.0
+    },
+    "mass_kg": 0.1,
+    "overridden": false
+   },
+   "material": "Aluminum 6061",
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [],
+   "path": "FRC Parts Library/Electronics/Motors/Example Motor Mount.ipt",
+   "properties": {},
+   "sha256": "0dce099279be59e496c95140ed4857588a17851f4f5a811ee57812910d2e794e"
+  },
+  {
+   "axes": [
+    {
+     "cylinders": [
+      {
+       "area_mm2": 10367.3,
+       "hole": false,
+       "radius_mm": 30.0
+      }
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "end_mm": 72.7,
+     "flats": [],
+     "point_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "start_mm": 0.0
+    }
+   ],
+   "joints": [],
+   "kind": "part",
+   "mass": {
+    "center_of_mass_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 50.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 50.0,
+     "yz": 0.0,
+     "zz": 50.0
+    },
+    "mass_kg": 0.5,
+    "overridden": true
+   },
+   "material": "Steel",
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [],
+   "path": "FRC Parts Library/Electronics/Motors/Example Motor.ipt",
+   "properties": {},
+   "sha256": "fe7f4ba56c01809e670b498e2d1a7ac3fab20691a24f5e0cbb84f0b99a33a903"
+  },
+  {
+   "axes": null,
+   "joints": [],
+   "kind": "part",
+   "mass": {
+    "center_of_mass_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 5.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 5.0,
+     "yz": 0.0,
+     "zz": 5.0
+    },
+    "mass_kg": 0.05,
+    "overridden": false
+   },
+   "material": "ABS Plastic",
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [],
+   "path": "FRC Parts Library/Electronics/Sensors/Example Encoder.ipt",
+   "properties": {},
+   "sha256": "27fd5f54552bd6d334e1ad6b60e98784cc98e5055eda3b76d919bfe55756969e"
+  },
+  {
+   "axes": [
+    {
+     "cylinders": [
+      {
+       "area_mm2": 319.2,
+       "hole": true,
+       "radius_mm": 4.0
+      }
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "end_mm": 12.7,
+     "flats": [],
+     "point_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "start_mm": 0.0
+    }
+   ],
+   "joints": [],
+   "kind": "part",
+   "mass": {
+    "center_of_mass_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inertia_kg_mm2": {
+     "xx": 5.0,
+     "xy": 0.0,
+     "xz": 0.0,
+     "yy": 5.0,
+     "yz": 0.0,
+     "zz": 5.0
+    },
+    "mass_kg": 0.05,
+    "overridden": false
+   },
+   "material": "Steel",
+   "model_state": null,
+   "needs_update": false,
+   "parameters": [],
+   "path": "FRC Parts Library/Gears/10T Steel Spur Gear (20DP, 12T CD).ipt",
+   "properties": {},
+   "sha256": "b55700a3990c4a6bd999f49c581c0c819c425015ea2dd6e3ba613e5e25dd0d2c"
+  }
+ ],
+ "drives": {
+  "meshes": [
+   {
+    "driven": [
+     "27ABC-300 Arm:1",
+     "27ABC-300-002 Arm 60T Gear 20DP:1"
+    ],
+    "driven_teeth": 60,
+    "driving": [
+     "27ABC-300 Arm:1",
+     "10T Steel Spur Gear:1"
+    ],
+    "driving_teeth": 10,
+    "kind": "gears"
+   }
+  ],
+  "motors": [
+   {
+    "file": "27ABC Robot/27ABC-300/27ABC-300 Arm.iam",
+    "motor": [
+     "27ABC-300 Arm:1",
+     "Example Motor:1"
+    ],
+    "name": "ARM",
+    "port": 5.0,
+    "ratio": 6.0,
+    "ratio_from_gears": 6.0,
+    "ratio_source": "worked out from gears"
+   },
+   {
+    "file": "27ABC Robot/27ABC-400/27ABC-400 Lift.iam",
+    "motor": {
+     "not_extracted": "'Example Bracket:1' in 27ABC-400 Lift.iam could not be read and may be a second motor"
+    },
+    "name": "LIFT",
+    "port": {
+     "not_extracted": "there is no parameter 'MOTOR_LIFT_PORT'"
+    },
+    "ratio": 12.0,
+    "ratio_from_gears": {
+     "not_extracted": "'Example Bracket:1' in 27ABC-400 Lift.iam could not be read and may be a second motor"
+    },
+    "ratio_source": "parameter"
+   }
+  ],
+  "trains": [
+   {
+    "assumptions": [],
+    "has_gearbox": false,
+    "motor": [
+     "27ABC-300 Arm:1",
+     "Example Motor:1"
+    ],
+    "ratio": 6.0,
+    "steps": [
+     {
+      "driven": [
+       "27ABC-300 Arm:1",
+       "27ABC-300-002 Arm 60T Gear 20DP:1"
+      ],
+      "driven_teeth": 60,
+      "driving": [
+       "27ABC-300 Arm:1",
+       "10T Steel Spur Gear:1"
+      ],
+      "driving_teeth": 10,
+      "kind": "gears"
+     }
+    ]
+   },
+   {
+    "assumptions": [],
+    "has_gearbox": false,
+    "motor": [
+     "27ABC-400 Lift:1",
+     "Example Motor:1"
+    ],
+    "ratio": {
+     "not_extracted": "no gear or pulley was found on the motor's shaft"
+    },
+    "steps": []
+   }
+  ]
+ },
+ "extractor_version": "0.0.0-fixture",
+ "inventor_build": "fake",
+ "manifest_sha256": "eb27b5ace751f5dfc31060593a4416e3dfb5a4f59113d8d16921514dbcef62b1",
+ "missing_files": [
+  {
+   "name": "Example Bracket.ipt",
+   "placements": 1
+  }
+ ],
+ "occurrences": [
+  {
+   "document": "27ABC Robot/27ABC-300/27ABC-300 Arm.iam",
+   "path": [
+    "27ABC-300 Arm:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "document": "FRC Parts Library/Gears/10T Steel Spur Gear (20DP, 12T CD).ipt",
+   "path": [
+    "27ABC-300 Arm:1",
+    "10T Steel Spur Gear:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     45.72,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "document": "27ABC Robot/27ABC-300/27ABC-300-001 Arm Plate.ipt",
+   "path": [
+    "27ABC-300 Arm:1",
+    "27ABC-300-001 Arm Plate:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "document": "27ABC Robot/27ABC-300/27ABC-300-002 Arm 60T Gear 20DP.ipt",
+   "path": [
+    "27ABC-300 Arm:1",
+    "27ABC-300-002 Arm 60T Gear 20DP:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "document": "FRC Parts Library/Electronics/Sensors/Example Encoder.ipt",
+   "path": [
+    "27ABC-300 Arm:1",
+    "Example Encoder:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     0.0,
+     0.0,
+     30.0
+    ]
+   }
+  },
+  {
+   "document": "FRC Parts Library/Electronics/Motors/Example Motor Mount.ipt",
+   "path": [
+    "27ABC-300 Arm:1",
+    "Example Motor Mount:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     45.72,
+     0.0,
+     -5.0
+    ]
+   }
+  },
+  {
+   "document": "FRC Parts Library/Electronics/Motors/Example Motor.ipt",
+   "path": [
+    "27ABC-300 Arm:1",
+    "Example Motor:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     45.72,
+     0.0,
+     -60.0
+    ]
+   }
+  },
+  {
+   "document": "27ABC Robot/27ABC-400/27ABC-400 Lift.iam",
+   "path": [
+    "27ABC-400 Lift:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     300.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "document": "27ABC Robot/27ABC-400/27ABC-400-001 Carriage.ipt",
+   "path": [
+    "27ABC-400 Lift:1",
+    "27ABC-400-001 Carriage:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     300.0,
+     0.0,
+     200.0
+    ]
+   }
+  },
+  {
+   "document": {
+    "not_extracted": "file not found: Example Bracket.ipt"
+   },
+   "path": [
+    "27ABC-400 Lift:1",
+    "Example Bracket:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     300.0,
+     0.0,
+     20.0
+    ]
+   }
+  },
+  {
+   "document": "FRC Parts Library/Electronics/Motors/Example Motor.ipt",
+   "path": [
+    "27ABC-400 Lift:1",
+    "Example Motor:1"
+   ],
+   "transform": {
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation_mm": [
+     300.0,
+     50.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "project": "demo",
+ "schema_version": 1,
+ "top_assembly": "27ABC Robot/27ABC-000 Robot.iam",
+ "version": "v0013",
+ "violations": [
+  {
+   "file": null,
+   "message": "'Example Bracket.ipt' is used 1 time(s) but was not found",
+   "rule": "missing-file"
+  },
+  {
+   "file": "27ABC Robot/27ABC-400/27ABC-400 Lift.iam",
+   "message": "missing required parameter 'MOTOR_LIFT_PORT'",
+   "rule": "missing-parameter"
+  },
+  {
+   "file": "27ABC Robot/27ABC-400/27ABC-400-001 Carriage.ipt",
+   "message": "material is still 'Generic', so its mass is unreliable",
+   "rule": "no-material"
+  },
+  {
+   "file": null,
+   "message": "1 sensor(s) placed, but only 0 described by parameters",
+   "rule": "undescribed-part"
+  }
+ ]
+}

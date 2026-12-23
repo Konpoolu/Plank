@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Plank{% endblock %}</title>
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="/static/plank.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="/">Plank</a>
+    {% if caller %}
+    <nav>
+      {% if "read" in caller.rights and "own_tokens" in caller.rights %}<a href="/ask">Ask</a>{% endif %}
+      <a href="/tokens">Tokens</a>
+      {% if "admin" in caller.rights %}<a href="/accounts">Accounts</a>
+      <a href="/locks">Reserved files</a>{% endif %}
+    </nav>
+    <form method="post" action="/sign-out"><span>{{ caller.name }}</span> <button class="plain">Sign out</button></form>
+    {% endif %}
+  </header>
+  <main>
+    {% if problem %}<p class="problem" role="alert">{{ problem }}</p>{% endif %}
+    {% if done %}<p class="done">{{ done }}</p>{% endif %}
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

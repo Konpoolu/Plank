@@ -1,0 +1,8 @@
+# Golden files are compared byte for byte, so their line endings must not change on Windows.
+/tests/fixtures/extraction/** text eol=lf
+# Runs on Linux and macOS only with these line endings.
+/examples/frc-java/gradlew text eol=lf
+/install/*.sh text eol=lf
+/.githooks/* text eol=lf
+# Windows' own command line can misread these with other line endings.
+*.cmd text eol=crlf

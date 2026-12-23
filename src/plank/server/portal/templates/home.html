@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Hello, {{ caller.name }}</h1>
+<ul>
+  {% if "read" in caller.rights %}<li><a href="/ask">Ask</a>: a question about a design, answered from its CAD</li>
+  {% endif %}<li><a href="/tokens">Tokens</a>: sign in the file manager or an AI tool</li>
+  {% if "admin" in caller.rights %}<li><a href="/accounts">Accounts</a>: add people and change what they may do</li>
+  <li><a href="/locks">Reserved files</a>: release one for someone who cannot</li>{% endif %}
+</ul>
+<h2>Designs</h2>
+{% if designs %}
+<table>
+  <tr><th>Design</th><th>Newest version</th><th>CAD.md describes</th><th>Reading the newest version</th></tr>
+  {% for design in designs %}
+  <tr>
+    <td>{% if "read" in caller.rights %}<a href="/designs/{{ design.project }}">{{ design.project }}</a>{% else %}{{ design.project }}{% endif %}</td>
+    <td>{{ design.latest }}</td>
+    <td>{% if design.current %}<a href="/api/projects/{{ design.project }}/cache/current/CAD.md">{{ design.current }}</a>{% else %}nothing yet{% endif %}</td>
+    <td{% if design.state == "failed" %} class="problem"{% endif %}>
+      {{ design.state or "not started" }}{% if design.step %}: {{ design.step }}{% endif %}{% if design.reason %}: {{ design.reason }}{% endif %}
+      {% if design.notice %}<br><small>{{ design.notice }}</small>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nobody has pushed a design yet.</p>
+{% endif %}
+<h2>Windows computer that reads the CAD</h2>
+{% for host in hosts %}
+<p{% if not host.is_fine %} class="problem"{% endif %}>{{ host.name }} {{ host.text }}</p>
+{% else %}
+<p class="problem">None is connected, so new versions are not read. See docs/host-setup.md.</p>
+{% endfor %}
+<h2>Plank's own model</h2>
+<p>{% if model_ready %}It is ready. <a href="/ask">Ask a question</a>.{% else %}It is not available. Everything else works without it.{% endif %}</p>
+<h2>AI tools outside Plank</h2>
+{% if redaction %}<p>Redaction is on. AI tools such as Claude Code may read every design, but names and values from
+  the CAD and documents reach them, and the AI's company, only as placeholders such as <code>PLANK_N_ABCDEF2345</code>.
+  Plank puts the real values back in replies that come through its gateway (<code>docs/redaction.md</code>).</p>
+{% else %}<p>Redaction is off, so AI tools such as Claude Code get real values from the CAD.
+  {% if ai_projects %}They may read only these designs, which an admin chose: {{ ai_projects | join(", ") }}.
+  {% else %}They may read no design: an admin has opened none to them (<code>ai_projects</code>).{% endif %}</p>{% endif %}
+{% if "admin" in caller.rights %}
+<h2>Backup</h2>
+<p{% if backup_is_old %} class="problem"{% endif %}>
+  {% if last_backup %}The last complete backup finished {{ last_backup.strftime("%Y-%m-%d %H:%M") }} UTC.{% else %}There is no complete backup yet.{% endif %}
+  {% if backup_is_old %}Check that the backup drive is connected. See docs/server-setup.md.{% endif %}
+</p>
+{% endif %}
+{% endblock %}

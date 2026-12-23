@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; --line: #8886; --accent: #2563a8; --bad: #b3261e; --good: #2e7d32; }
+@media (prefers-color-scheme: dark) { :root { --accent: #7fb2ea; --bad: #f2b8b5; --good: #a5d6a7; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line); }
+header .name { font-weight: 700; text-decoration: none; }
+header form { margin-left: auto; }
+nav { display: flex; gap: 1rem; }
+main { max-width: 60rem; margin: 0 auto; padding: 1.25rem; }
+a { color: var(--accent); }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+input, select, button { font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; }
+button { cursor: pointer; background: var(--accent); border-color: var(--accent); color: Canvas; }
+button.plain { background: none; color: inherit; border-color: var(--line); padding: .15rem .5rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stack { display: grid; gap: .9rem; max-width: 24rem; }
+.stack label:not(.tick) { display: grid; gap: .25rem; }
+.stack button { justify-self: start; }
+.tick { margin-right: .75rem; white-space: nowrap; }
+.actions form { display: inline; }
+.problem { color: var(--bad); } .done { color: var(--good); } .hint, small, .off { opacity: .7; }
+.once { border: 2px solid var(--accent); border-radius: 4px; padding: .5rem 1rem 1rem; margin-bottom: 1rem; }
+code { overflow-wrap: anywhere; user-select: all; }
+.ask { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+.ask label { display: grid; gap: .25rem; } .ask .wide { flex: 1 1 20rem; }
+/* A property has no unit. CSS, because the portal runs no scripts */
+.ask:has(option[value="set_property"]:checked) .unit { display: none; }
+article { border-top: 1px solid var(--line); margin-top: 1.5rem; } article h2 { margin-top: 1rem; }
+.answer { font-size: 1.15rem; } .nothing { opacity: .8; }
+article li { overflow-wrap: anywhere; margin-bottom: .5rem; }
+h2.place { font-size: 1rem; margin: 1.25rem 0 .25rem; overflow-wrap: anywhere; } .changes li { overflow-wrap: anywhere; }

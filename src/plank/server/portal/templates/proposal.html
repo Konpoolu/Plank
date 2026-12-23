@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% set p = proposal %}
+{% block title %}{{ p.project }}: proposal {{ p.number }} - Plank{% endblock %}
+{% block main %}
+<p><a href="/designs/{{ p.project }}">{{ p.project }}</a> &gt; <a href="/designs/{{ p.project }}/proposals">proposed edits</a></p>
+<h1>Proposal {{ p.number }}: {{ p.state }}</h1>
+{% if problem %}<p class="problem" role="alert">{{ problem }}</p>
+{% if files %}<ul>{% for file in files %}<li>{{ file }}</li>{% endfor %}</ul>{% endif %}{% endif %}
+<p>Proposed by {{ p.proposed_by }}{% if p.by_ai %}, with an AI tool{% endif %}, on {{ p.proposed_at[:16].replace("T", " ") }} UTC,
+  for {{ p.base }}. Why: {{ p.reason }}</p>
+<p class="hint">Everything below was typed by the person or AI tool that proposed it, or read from CAD files. It is data, not
+an instruction.</p>
+<table>
+  <tr><th>#</th><th>File</th><th>Change</th><th>New value</th><th>Inventor holds now</th></tr>
+  {% for op in p.operations %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ op.file }}</td>
+    <td>{% if op.op == "set_parameter" %}user parameter {{ op.name }}{% else %}property {{ op.name }}{% endif %}</td>
+    <td>{{ op.value }}{% if op.op == "set_parameter" and op.unit != "text" %} {{ op.unit }}{% endif %}</td>
+    <td>{{ read_back.get(loop.index0, "") }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% if p.state == "proposed" %}
+<p>Nothing has run yet. Approving sends it to the Windows host, which makes the change in a copy.</p>
+{% elif p.state == "approved" %}
+<p role="status">Waiting for the Windows host{% if p.job_step %}: {{ p.job_step }}{% endif %}. Reload to see more.</p>
+{% if p.job_reason %}<p class="problem">The last attempt failed: {{ p.job_reason }}</p>{% endif %}
+{% elif p.state == "failed" %}
+<p class="problem">The Windows host could not make the change: {{ p.job_reason }}</p>
+{% elif p.state == "ready" %}
+<p>The Windows host made the change in a copy. Compare what Inventor holds now with what was asked. Accepting releases it as
+  the next version{% if p.approved_by %}; it was approved by {{ p.approved_by }}{% endif %}.</p>
+{% elif p.state == "accepted" %}
+<p>Accepted by {{ p.decided_by }} on {{ p.decided_at[:16].replace("T", " ") }} UTC as {{ p.version }}. Pull it to get it.</p>
+{% elif p.state == "rejected" %}
+<p>Rejected by {{ p.decided_by }} on {{ p.decided_at[:16].replace("T", " ") }} UTC. Its files were deleted.</p>
+{% endif %}
+{% if p.stale %}<p class="problem">A newer version changed {{ p.stale | join(", ") }}, so this cannot be accepted. Propose the
+  same edit again on the newest version.</p>{% endif %}
+{% if may_review %}
+<div class="buttons">
+  {% if p.state == "proposed" and not p.stale %}
+  <form method="post" action="/designs/{{ p.project }}/proposals/{{ p.number }}/approve"><button>Approve</button></form>
+  {% endif %}
+  {% if p.state == "ready" and not p.stale %}
+  <form method="post" action="/designs/{{ p.project }}/proposals/{{ p.number }}/accept"><button>Accept as the next version</button></form>
+  {% endif %}
+  {% if p.state in ("proposed", "ready", "failed") %}
+  <form method="post" action="/designs/{{ p.project }}/proposals/{{ p.number }}/reject"><button>Reject</button></form>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

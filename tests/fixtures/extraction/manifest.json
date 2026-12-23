@@ -1,0 +1,50 @@
+{
+ "base_version": "v0012",
+ "files": [
+  {
+   "path": "27ABC-000 Robot.iam",
+   "sha256": "a6f104a423db0b853bdc140e77cb650b957f12083f14fb208a0fb7d334e72d4f",
+   "size": 31
+  },
+  {
+   "path": "27ABC-300/27ABC-300 Arm.iam",
+   "sha256": "85669ab070e13fc0fbfcbfdc08fa96a95613f56075b1ffbd1f34102a71c4fd59",
+   "size": 39
+  },
+  {
+   "path": "27ABC-300/27ABC-300-001 Arm Plate V1.ipt",
+   "sha256": "3b695ff28e4ceca6a7680dea91b5b477667a8c4e44d9a56c0d471ad1bbdeb3d0",
+   "size": 52
+  },
+  {
+   "path": "27ABC-300/27ABC-300-001 Arm Plate.ipt",
+   "sha256": "2bdb82f387c4ba451b6a9520cbc716751d408f2be2be0c5febc0d3bc807e3d5f",
+   "size": 49
+  },
+  {
+   "path": "27ABC-300/27ABC-300-002 Arm 60T Gear 20DP.ipt",
+   "sha256": "26af50fe209e4e7396569a6131bd317d9fec08807cc47fc4702b681e4942199d",
+   "size": 57
+  },
+  {
+   "path": "27ABC-400/27ABC-400 Lift.iam",
+   "sha256": "28119f522e715b9b47df77490bc9b653c2fe48b914e933e6490a093404ac65f3",
+   "size": 40
+  },
+  {
+   "path": "27ABC-400/27ABC-400-001 Carriage.ipt",
+   "sha256": "c98b98bd3577246d7f5eb7b25122e3873455900cb30c330a2b95c198c2a0a3b0",
+   "size": 48
+  }
+ ],
+ "folder": "27ABC Robot",
+ "libraries": [
+  {
+   "project": "frc-parts-library",
+   "version": "v0004"
+  }
+ ],
+ "project": "demo",
+ "schema_version": 1,
+ "top_assembly": "27ABC-000 Robot.iam"
+}

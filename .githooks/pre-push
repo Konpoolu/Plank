@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs python check.py before every push. GitHub no longer runs the checks.
+# Turn it on once per copy of the repository: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+for py in .venv/Scripts/python.exe .venv/bin/python python3 python; do
+    if [ -x "$py" ] || command -v "$py" >/dev/null 2>&1; then
+        exec "$py" check.py
+    fi
+done
+echo "pre-push: no Python found, so the checks did not run" >&2
+exit 1

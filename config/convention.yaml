@@ -1,0 +1,69 @@
+# Explained in docs/naming-convention.md; change both together.
+# One deployment's settings. Plank's code must not assume any of these values.
+version: 2
+
+# The team's file naming scheme. Applies to project files only, never to the parts library.
+files:
+  # 27ABC-200-001 Main Plate.ipt -> project 27ABC, assembly 200, part 001, "Main Plate"
+  pattern: "^(?P<project>\\d{2}[A-Z]{3})-(?P<assembly>\\d{3,4})(?:-(?P<part>\\d{3,4}))? (?P<description>\\S.*)$"
+  top_assembly: "000"
+  part_number_required: [ipt]   # .iam files may have one, but do not need one
+  unique_numbers: true          # within the files the top assembly uses
+  ignore_folders: [.cachecad]
+  # Pushed, but never need a check-out: Inventor adds and deletes copies here by itself at every save
+  no_check_out_folders: [OldVersions]
+  ignore_files: ["*.lck", "~*", "*.tmp", "*.bak", desktop.ini, Thumbs.db]   # never pushed
+
+# Shared part folders beside the project folder. A project may use several.
+libraries:
+  folders: ["FRC Parts Library", "FTC Parts Library"]
+  # Used to notice motors and sensors placed in the CAD that have no parameters
+  categories:
+    motor: ["Electronics/Motors", "Electronics/Motors & Servos"]
+    sensor: ["Electronics/Sensors"]
+  # Files in those folders that are not motors or sensors themselves
+  category_exclude: "(?i)mount|standoff|pinion|pulley|adapter|spacer|magnet\\b"
+
+# Materials that mean nobody chose one, so the calculated mass is unreliable
+placeholder_materials: [Generic]
+
+# DRAFT: user parameters. If any parameter in a group exists for a NAME, every one must.
+# unit: none | length | angle | length_or_angle
+groups:
+  # type: port = a whole number (FRC: CAN ID) or text (FTC: name in the robot configuration)
+  MOTOR:
+    PORT: { unit: none, type: port, unique: true }
+    RATIO: { unit: none, min_exclusive: 0, optional: true }   # can be worked out from gears
+  SENSOR:
+    PORT: { unit: none, type: port, unique: true }
+  MOUNT:
+    X: { unit: length }
+    Y: { unit: length }
+    Z: { unit: length }
+  WHEEL:
+    DIAMETER: { unit: length, min_exclusive: 0 }
+  LIMIT:
+    MIN: { unit: length_or_angle }
+    MAX: { unit: length_or_angle }
+
+# Optional parameters in the top assembly. Unlike groups, they have no NAME.
+top_assembly_parameters:
+  MEASURED_MASS: { unit: mass, min_exclusive: 0, needs: MEASURED_MASS_EXCLUDES }
+  MEASURED_MASS_EXCLUDES: { unit: text, type: part_list }   # separated by ";", or "none"
+
+# Facts read from file names, such as "10T Steel Spur Gear (20DP, 12T CD)". Always labelled as coming
+# from the name. A double gear gives several tooth counts: keep them all. Ratios also need positions:
+# see docs/gear-ratios.md.
+name_facts:
+  teeth: "(?i)(?<![\\d.])(?P<value>\\d{1,3})\\s?(?:t|tooth)\\b(?!\\s*CD)"
+  diametral_pitch: "(?i)\\b(?P<value>\\d{1,2})\\s?DP\\b"
+  module_mm: "(?i)(?<![\\d.])(?P<value>\\d+(?:\\.\\d+)?)\\s?MOD\\b"   # metric gears; DP = 25.4 / module
+  center_distance_teeth: "(?i)\\b(?P<value>\\d{1,3})\\s?T\\s?CD\\b"   # spacing only, never the ratio
+  rpm: "(?i)(?<![\\d.,-])(?P<value>\\d{1,6})\\s?rpm\\b"   # of a motor as it is sold, such as 435RPM
+
+gears:
+  center_distance_tolerance_in: 0.005
+  right_angle_axis_gap_in: 0.005
+
+# Names that must exist, filled in by the programmers. Example: MOTOR: [INTAKE, SHOOTER]
+expected: {}

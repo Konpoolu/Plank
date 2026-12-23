@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ project }}: proposed edits - Plank{% endblock %}
+{% block main %}
+<p><a href="/designs/{{ project }}">{{ project }}</a></p>
+<h1>Proposed edits</h1>
+<p class="hint">An edit changes one value in a file of this design, never in a parts library. A designer approves it, the
+Windows host makes it in a copy with Inventor, and a designer accepts the result as the next version. Until then nobody can
+pull it. Names and texts come from CAD files and from the person or AI tool that proposed the edit.</p>
+{% if may_propose %}
+{% if design.current %}
+<h2>Propose an edit to {{ design.current }}</h2>
+<p class="hint">A parameter must already be a user parameter of that file. A property is one of {{ properties | join(", ") }},
+and has no unit.</p>
+<form method="post" action="/designs/{{ project }}/proposals" class="ask">
+  <label>What
+    <select name="kind">
+      <option value="set_parameter"{% if typed and typed.kind == "set_parameter" %} selected{% endif %}>Set a user parameter</option>
+      <option value="set_property"{% if typed and typed.kind == "set_property" %} selected{% endif %}>Set a property</option>
+    </select>
+  </label>
+  <label class="wide">File, inside the design's folder
+    <input name="file" required maxlength="260" value="{{ typed.file if typed }}" autocomplete="off" placeholder="Arm/27ABC-300-001 Arm Plate.ipt" list="files">
+    <datalist id="files">{% for path in files %}<option>{{ path }}</option>{% endfor %}</datalist>
+  </label>
+  <label>Parameter or property
+    <input name="name" required maxlength="100" value="{{ typed.name if typed }}" autocomplete="off" list="properties">
+    <datalist id="properties">{% for name in properties %}<option>{{ name }}</option>{% endfor %}</datalist>
+  </label>
+  <label>New value
+    <input name="value" maxlength="255" value="{{ typed.value if typed }}" autocomplete="off" placeholder="0.5">
+  </label>
+  <label class="unit">Unit, for a parameter
+    <input name="unit" maxlength="20" value="{{ typed.unit if typed }}" autocomplete="off" placeholder="in, mm, deg, ul or text">
+  </label>
+  <label class="wide">Why
+    <input name="reason" required maxlength="500" value="{{ typed.reason if typed }}" autocomplete="off">
+  </label>
+  <button>Propose</button>
+</form>
+{% else %}
+<p>No version of {{ project }} has been read yet, so no edit can be checked.</p>
+{% endif %}
+{% endif %}
+<h2>Proposals</h2>
+{% if proposals %}
+<table>
+  <tr><th>Number</th><th>Proposed</th><th>On</th><th>Why</th><th>State</th></tr>
+  {% for p in proposals %}
+  <tr>
+    <td><a href="/designs/{{ project }}/proposals/{{ p.number }}">{{ p.number }}</a></td>
+    <td>{{ p.proposed_at[:16].replace("T", " ") }} UTC<br><small>by {{ p.proposed_by }}{% if p.by_ai %}, with an AI tool{% endif %}</small></td>
+    <td>{{ p.base }}</td>
+    <td>{{ p.reason }}</td>
+    <td>{{ p.state }}{% if p.stale %}, <span class="problem">out of date</span>{% endif %}{% if p.version %} as {{ p.version }}{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nobody has proposed an edit to {{ project }} yet.</p>
+{% endif %}
+{% endblock %}

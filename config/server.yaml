@@ -1,0 +1,46 @@
+# The server's settings. Every one has a comment; none is a secret.
+# To change some on one computer, put only those in config/server.local.yaml, which git ignores,
+# or start the server with --settings FILE.
+
+# Where the server listens. 127.0.0.1 accepts only this computer; 0.0.0.0 accepts the whole network.
+address: 127.0.0.1
+port: 8420
+# The address people type in a browser. One-time links start with it. Outside the home network it must be https://,
+# with secure_cookies on.
+public_url: http://127.0.0.1:8420
+
+# The database, the CAD files and the logs. A relative path starts at the folder the server runs in.
+data_folder: data/server
+
+# The naming convention. The file manager and the Windows host get it from the server.
+convention_file: config/convention.yaml
+
+# How gears, belts and shafts are recognised. Only the Windows host gets this one.
+gear_words_file: config/gears.yaml
+
+# How long people stay signed in, and how long a one-time link can be used.
+session_hours: 12
+link_hours: 24
+# Must be true when public_url starts with https://. Browsers then never send the sign-in over plain HTTP, and people
+# who open the plain home address are sent to public_url to sign in. The file manager works at both addresses.
+secure_cookies: false
+
+# Refuse uploads that would leave less free disk space than this, so that the database can still be saved.
+keep_free_mb: 1000
+
+# Where the nightly backup goes: a folder on another disk. Empty means that nothing is backed up.
+backup_folder:
+
+# With redaction off: the projects whose CAD text AI tools such as Claude Code may read, such as [demo]. All of
+# that text reaches the company behind the AI tool. Empty means that AI tools get nothing. With redaction on, AI tools
+# read every design, redacted, and this does not count.
+ai_projects: []
+
+# The redacting gateway (docs/redaction.md): with true, every request that Claude Code sends to Anthropic through Plank
+# has its CAD values replaced by placeholders, and any problem blocks the request. With false, requests pass unchanged.
+redaction: true
+
+# Ordinary numbers that stay readable with redaction on, also when the CAD holds them: a loop time of 0.02 s, 25.4 mm in
+# an inch, "write 250 words". Whoever reads them learns that they may be in the CAD. Beside a CAD unit (500 mm) or the
+# name of a parameter they are hidden all the same (docs/redaction.md). [] hides every number of the CAD.
+readable_numbers: [0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 0.75, 1.5, 2.5, 20, 25.4, 50, 100, 120, 180, 200, 250, 360, 500, 1000]

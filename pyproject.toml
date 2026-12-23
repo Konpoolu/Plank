@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plank"
+version = "0.1.0"
+description = "Turns Autodesk Inventor CAD pushes into a versioned text cache for programmers' AI tools"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.12,<3",
+    "PyYAML>=6,<7",
+]
+
+[project.scripts]
+plank = "plank.client.cli:main"
+
+[project.gui-scripts]
+plank-window = "plank.client.window.main:main" # without a console window
+
+[project.optional-dependencies]
+# One extra per kind of machine (P1 in docs/DECISIONS.md). Each component adds its own when it starts.
+client = ["httpx>=0.28,<1", "pywin32>=311; sys_platform == 'win32'"]
+server = [
+    "fastapi>=0.136,<1",
+    "jinja2>=3.1,<4",
+    "openpyxl>=3.1.5,<4", # these three read documents beside the CAD
+    "pypdf>=6.21,<7",
+    "python-docx>=1.2,<2",
+    "python-multipart>=0.0.29", # FastAPI needs it to read forms
+    "uvicorn>=0.40,<1",
+]
+host = ["httpx>=0.28,<1", "pywin32>=311; sys_platform == 'win32'"]
+sim = ["httpx>=0.28,<1", "mujoco>=4.2,<5"] # on a programmer's PC (docs/simulation.md)
+dev = [
+    "plank[client,server,sim]", # httpx is also FastAPI's test client
+    "pytest>=9,<10",
+    "pytest-xdist>=3.9,<4", # check.py runs the tests on every core
+    "ruff>=0.17,<0.18", # pinned closely: a new ruff can report new problems
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"plank.server.portal" = ["templates/*.html", "static/*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905"] # zip() without strict=
+
+[tool.ruff.lint.per-file-ignores]
+"tests/inventor/probe_robot.py" = ["E501", "E731"] # the script the recorded results came from
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -m 'not inventor'"
+markers = [
+    "inventor: needs Windows with Inventor; run with: python -m pytest -m inventor",
+    "own_process: the server runs in its own process, so that the test can kill it",
+]

@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Plank: runtime data, models and secrets
+/data/
+/models/
+*.gguf
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.env.*
+!.env.example
+/config/*.local.yaml
+/deploy/linux/plank.local.nix
+
+# CAD files stay in Plank's own file store, except small test fixtures
+*.ipt
+*.iam
+*.idw
+*.ipn
+!/tests/fixtures/cad/**
+OldVersions/
+
+# Claude Code, personal
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Temporary files, editors and Windows
+*.tmp
+*.log
+*.bak
+*.swp
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Nix build output
+/result
+MUJOCO_LOG.TXT

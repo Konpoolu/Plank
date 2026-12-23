@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Sign in - Plank{% endblock %}
+{% block main %}
+<h1>Sign in at the secure address</h1>
+<p>Passwords are typed only over HTTPS. Continue at <a href="{{ address }}">{{ address }}</a></p>
+<p class="hint">If that page does not open, the connection from outside is switched off. The file manager keeps
+working at the address you are using now.</p>
+{% endblock %}

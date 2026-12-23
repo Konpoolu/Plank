@@ -1,0 +1,49 @@
+# The settings of the worker on the Windows host. Every one has a comment; none is a secret.
+# To change some on one computer, put only those in config/host.local.yaml, which git ignores,
+# or start the worker with --settings FILE.
+
+# The Plank server, such as http://192.168.1.10:8420 at home or https://plank.example.ts.net anywhere else. This is only
+# what `python -m plank.host sign-in` suggests: the address is kept together with the token, so that a token is never
+# sent to another server by changing a setting.
+server:
+
+# The workspace for Inventor, the token and the logs. A relative path starts at the folder the worker runs in. Keep it
+# short: Windows refuses paths over 259 characters, and the designers' own folders come below this one.
+data_folder: data/host
+
+# Inventor may take this long to read one design. Then the worker ends it. Downloading does not count.
+time_limit_minutes: 15
+
+# Ask the server for work this often when there is none.
+claim_seconds: 5
+# Tell the server this often that the worker is alive and what it is doing. The server gives a job to someone else after
+# two minutes without such a message.
+report_seconds: 30
+# While the server cannot be reached, the pauses between tries grow up to this.
+longest_wait_seconds: 60
+# After Inventor hung, crashed or was signed out, look this often whether it works again, and take no jobs until then.
+check_inventor_minutes: 5
+
+# Refuse downloads that would leave less free disk space than this.
+keep_free_mb: 2000
+
+# A local language model on this PC. With one, this PC answers the questions that people type on the server's Ask page
+# and checks documents for the redactor (docs/agent.md), but never while Inventor runs for Plank. It holds its memory while
+# it is in use and for 5 minutes after. Empty: no model.
+# With Ollama, a model's name, such as qwen3.5-4b. With llama.cpp, the path of a .gguf file.
+model: ""
+# ollama, or llama.cpp for models whose chat template Ollama cannot use, such as Inkling 2 Mini (decision 81). With
+# llama.cpp the worker starts llama-server itself when a question comes, and stops it for Inventor or when idle.
+model_server: ollama
+# The model's address. Only this PC itself is allowed, so that questions and CAD values do not go anywhere else.
+# Ollama listens on 11434. With llama.cpp, pick a free port, such as http://127.0.0.1:8080.
+model_address: http://127.0.0.1:11434
+# llama.cpp only: the llama-server program, and more arguments for it, such as ["--device", "none"]. The worker adds the
+# model, the address, the context of 8,192 tokens and --jinja itself.
+model_program: llama-server
+model_arguments: []
+# llama.cpp only, for a model that always reasons first: the marks that open its answer in its chat template. Plank then
+# opens the answer itself, so the model cannot reason. Inkling 2: "<|message_model|><|content_text|>". Empty: a normal chat.
+model_answer_start: ""
+# How long one reply may take. The server waits 240 seconds for one at most, its time in the queue included.
+model_reply_seconds: 90

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Reserved files - Plank{% endblock %}
+{% block main %}
+<h1>Reserved files</h1>
+<p>Only the person named can push changes to these files. Release one if they cannot, for example after they left. Their own copy stays on their PC, but they can no longer push it without reserving it again.</p>
+{% for project, held in projects %}
+<h2>{{ project }}</h2>
+<table>
+  <tr><th>File</th><th>Who</th><th>Since</th><th></th></tr>
+  {% for lock in held %}
+  <tr>
+    <td>{{ lock.path }}</td><td>{{ lock.person }}</td><td>{{ lock.since[:10] }}</td>
+    <td><form method="post" action="/locks/release">
+      <input type="hidden" name="project" value="{{ project }}"><input type="hidden" name="path" value="{{ lock.path }}">
+      <button class="plain">Release</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nothing is reserved.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Ask - Plank{% endblock %}
+{% block head %}{% if waiting %}<meta http-equiv="refresh" content="2;url=/ask">{% endif %}{% endblock %}
+{% block main %}
+<h1>Ask about a design</h1>
+<p class="hint">Plank answers from the CAD cache with a small model on the team's own computer. Code checks every number and
+adds where it comes from. It does not read the documents beside the CAD, such as wiring lists: Claude Code can search
+those. Each question stands alone: Plank does not remember the one before. An answer
+usually takes 15 seconds to a minute.</p>
+{% if not ready %}<p class="problem">{{ away }}</p>{% endif %}
+{% if projects %}
+<form method="post" action="/ask" class="ask">
+  <label>Design
+    <select name="project">
+      {% for project in projects %}<option{% if project == chosen %} selected{% endif %}>{{ project }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="wide">Question
+    <input name="question" required maxlength="{{ longest }}" value="{{ typed }}" autocomplete="off" autofocus placeholder="What is the gear ratio of the arm?">
+  </label>
+  <button{% if waiting %} disabled{% endif %}>Ask</button>
+</form>
+{% else %}
+<p>No design can be read yet.</p>
+{% endif %}
+{% for question, newer in questions %}
+<article>
+  <h2>{{ question.text }}</h2>
+  {% if question.is_open %}
+  <p role="status">Looking in {{ question.project }} ...</p>
+  {% elif question.problem %}
+  <p class="problem">{{ question.problem }}</p>
+  {% else %}
+  {% set answer = question.answer %}
+  <p class="answer{% if not answer.found %} nothing{% endif %}">{{ answer.text }}</p>
+  {% for line in answer.calculations if answer.found %}<p>Calculated by Plank: {{ line }}</p>{% endfor %}
+  {% if answer.found and answer.unknown %}<p class="problem">Found nowhere in this CAD: {{ answer.unknown | join(", ") }}. Check that the answer is about what you meant.</p>{% endif %}
+  {% if answer.rows %}
+  <table>
+    <tr>{% for heading in answer.headings %}<th>{{ heading }}</th>{% endfor %}</tr>
+    {% for row in answer.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  {% if answer.notice %}<p class="problem">{{ answer.notice }}</p>{% endif %}
+  {% if newer %}<p class="problem">{{ newer }} can be read now, and this answer is about {{ answer.version }}. Ask again.</p>{% endif %}
+  {% if answer.facts %}<details{% if answer.found %} open{% endif %}>
+    <summary>{% if answer.found %}From {{ question.project }} {{ answer.version }}{% else %}The closest that Plank found in {{ question.project }} {{ answer.version }}{% endif %}</summary>
+    <ul>{% for fact in answer.facts %}<li><b>{{ fact.place }}</b><br>{{ fact.text }}</li>{% endfor %}</ul>
+  </details>{% endif %}
+  {% endif %}
+</article>
+{% endfor %}
+{% endblock %}

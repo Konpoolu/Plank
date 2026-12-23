@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Accounts - Plank{% endblock %}
+{% block main %}
+<h1>Accounts</h1>
+{% if link %}
+<section class="once">
+  <p>Send this to {{ link_for }} privately. It works once and is never shown again.</p>
+  <code>{{ link }}</code>
+</section>
+{% endif %}
+<table>
+  <tr><th>Name</th><th>Roles</th><th></th></tr>
+  {% for person in people %}
+  <tr{% if person.disabled %} class="off"{% endif %}>
+    <td>{{ person.name }}
+      {% if person.disabled %}<small>disabled</small>{% elif not person.has_password %}<small>no password yet</small>{% endif %}</td>
+    <td>
+      <form method="post" action="/accounts/{{ person.id }}/roles">
+        {% for role in roles %}
+        <label class="tick"><input type="checkbox" name="role" value="{{ role }}"{% if role in person.roles %} checked{% endif %}> {{ role }}</label>
+        {% endfor %}
+        <button class="plain">Save</button>
+      </form>
+    </td>
+    <td class="actions">
+      {% if person.disabled %}
+      <form method="post" action="/accounts/{{ person.id }}/enable"><button class="plain">Enable</button></form>
+      {% else %}
+      <form method="post" action="/accounts/{{ person.id }}/link"><button class="plain">New link</button></form>
+      <form method="post" action="/accounts/{{ person.id }}/disable"><button class="plain">Disable</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<h2>New account</h2>
+<form method="post" action="/accounts" class="stack">
+  <label>Name <input name="name" maxlength="40" required></label>
+  <div>
+    {% for role in roles %}
+    <label class="tick"><input type="checkbox" name="role" value="{{ role }}"> {{ role }}</label>
+    {% endfor %}
+  </div>
+  <button>Create and get link</button>
+</form>
+{% endblock %}

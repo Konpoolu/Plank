@@ -1,0 +1,43 @@
+# How Plank recognises gears, belts, shafts and bearings. One deployment's settings, like convention.yaml.
+# Only the Windows host gets this file. Designers' copies of Plank never see it, so a change here cannot stop
+# them from working (K44 in docs/KNOWN-ISSUES.md). How ratios are worked out: docs/gear-ratios.md.
+# Every pattern is tried on the file name, and on the model state's name if the file has one.
+version: 1
+
+# A round part that matches `names` and not `exclude`
+gear:
+  names: "(?i)gear|pinion"
+  exclude: "(?i)pulley|box|plate|spacer|shaft|cover|bearing(?!\\s*bore)"  # a gear can have a bearing bore
+# Gears whose axes cross at a right angle instead of being parallel
+crossed_gear:
+  names: "(?i)bevel|mil?t(?:er|re)"  # also "milter", which a library we read calls its mitre gears
+shaft:
+  names: "(?i)shaft|axle"
+  exclude: "(?i)collar|spacer|adapter|cap|gear"
+# A gear with one of these inside it may turn freely on its shaft
+bearing:
+  names: "(?i)bearing|bushing"
+  exclude: "(?i)plate|block|housing|puller"
+pulley:
+  names: "(?i)pulley|pully|sprocket"
+belt:
+  names: "(?i)belt"
+  exclude: "(?i)pulley|pully|tensioner|guard|cover"
+
+# User parameters that a belt made by the team's belt generator carries
+belt_parameters:
+  pulley_teeth: [pulley_1_teeth, pulley_2_teeth]
+  belt_teeth: belt_teeth
+  tooth_pitch: pitch  # the distance between two teeth, a length
+
+# Where the convention keeps what people type about a motor: MOTOR_<NAME>_PORT and MOTOR_<NAME>_RATIO. Without such
+# a group in convention.yaml, no motor has a name. `category` is the library category of motors
+motor_parameters:
+  category: motor
+  group: MOTOR
+  port: PORT
+  ratio: RATIO
+
+# Motors sold with a gearbox: a ratio then starts at the gearbox output. They are named by output speed (435RPM), by
+# gearbox ratio (20:1, or "20 to 1" in a file name) or in words. "20-1" is left out, as part numbers look like that
+motor_with_gearbox: "(?i)\\b\\d+(?:\\.\\d+)?\\s?(?:RPM|(?::|to)\\s?1)\\b|planetary|gear\\s?(?:box|motor)"

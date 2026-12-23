@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Tokens - Plank{% endblock %}
+{% block main %}
+<h1>Your tokens</h1>
+<p>A token lets a program act for you without your password. Use one for each computer or tool.</p>
+{% if new_token %}
+<section class="once">
+  <p>Copy this now. It is never shown again.</p>
+  <code>{{ new_token }}</code>
+</section>
+{% endif %}
+<table>
+  <tr><th>Name</th><th>For</th><th>Made</th><th>Last used</th><th></th></tr>
+  {% for token in tokens %}
+  <tr>
+    <td>{{ token.name }}</td>
+    <td>{{ "File manager" if token.kind == "files" else "AI tool" }}</td>
+    <td>{{ token.created_at[:10] }}</td>
+    <td>{{ token.last_used_at[:10] if token.last_used_at else "never" }}</td>
+    <td><form method="post" action="/tokens/{{ token.id }}/cancel"><button class="plain">Cancel</button></form></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">None yet.</td></tr>
+  {% endfor %}
+</table>
+<h2>New token</h2>
+<form method="post" action="/tokens" class="stack">
+  <label>Name <input name="name" placeholder="laptop" maxlength="40" required></label>
+  <label>For
+    <select name="kind">
+      <option value="files">File manager</option>
+      <option value="ai">AI tool: reads, and proposes edits</option>
+    </select></label>
+  <button>Make token</button>
+</form>
+{% endblock %}

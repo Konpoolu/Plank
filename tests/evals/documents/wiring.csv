@@ -1,0 +1,4 @@
+Device,CAN ID,Breaker,Supplier,Order,Price
+Arm motor,5,40 A,Northwind Traders,PO-88231,$412.50
+Wrist motor,6,30 A,Northwind Traders,PO-88232,$389.00
+Intake motor,7,30 A,Adventure Works,AW-7741,$129.99

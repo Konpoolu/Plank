@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "plank": {
+      "type": "http",
+      "url": "${PLANK_URL}/api/mcp",
+      "headers": { "Authorization": "Bearer ${PLANK_TOKEN}" }
+    }
+  }
+}
